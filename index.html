@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Quality Roofing | Weatherford, TX</title>
+  <meta name="description" content="Residential and commercial roofing in Weatherford, TX. Licensed, insured, 20+ years experience.">
+  <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1B2A40;
+    --rust:    #C45C1A;
+    --rust-dk: #A34A12;
+    --cream:   #F6F1EA;
+    --stone:   #E8E1D6;
+    --charcoal:#2C3A4A;
+    --slate:   #5A6A7A;
+    --offwhite:#FAFAF8;
+    --white:   #FFFFFF;
+
+    --bg:      var(--offwhite);
+    --surface: var(--cream);
+    --border:  var(--stone);
+    --heading: var(--navy);
+    --body:    var(--charcoal);
+    --muted:   var(--slate);
+    --hero-bg: var(--navy);
+    --hero-fg: var(--white);
+    --card-bg: var(--cream);
+    --card-border: var(--rust);
+
+    --f-display: 'Arial Narrow', Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --f-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --f-label: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:       #141C26;
+      --surface:  #1C2733;
+      --border:   #2A3848;
+      --heading:  #EAE4DC;
+      --body:     #C8D0DA;
+      --muted:    #7A8B9A;
+      --hero-bg:  #0D1520;
+      --card-bg:  #1C2733;
+      --card-border: var(--rust);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:       #141C26;
+    --surface:  #1C2733;
+    --border:   #2A3848;
+    --heading:  #EAE4DC;
+    --body:     #C8D0DA;
+    --muted:    #7A8B9A;
+    --hero-bg:  #0D1520;
+    --card-bg:  #1C2733;
+    --card-border: var(--rust);
+  }
+  :root[data-theme="light"] {
+    --bg:      var(--offwhite);
+    --surface: var(--cream);
+    --border:  var(--stone);
+    --heading: var(--navy);
+    --body:    var(--charcoal);
+    --muted:   var(--slate);
+    --hero-bg: var(--navy);
+    --card-bg: var(--cream);
+    --card-border: var(--rust);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--f-body);
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--hero-bg);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-name {
+    font-family: var(--f-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .nav-phone {
+    font-size: 0.82rem;
+    color: #B8C8D8;
+    letter-spacing: 0.04em;
+    display: none;
+  }
+  @media (min-width: 560px) { .nav-phone { display: block; } }
+  .nav-cta {
+    background: var(--rust);
+    color: var(--white);
+    padding: 0.45rem 1.1rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.18s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--rust-dk); }
+  .nav-cta:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+
+  /* HERO */
+  .hero {
+    background: var(--hero-bg);
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 2rem 4.5rem;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -5%; right: -5%;
+    height: 120px;
+    background:
+      linear-gradient(135deg, transparent 50%, rgba(196,92,26,0.07) 50%) left / 33% 100% no-repeat,
+      linear-gradient(225deg, transparent 50%, rgba(196,92,26,0.07) 50%) center / 34% 100% no-repeat,
+      linear-gradient(135deg, transparent 50%, rgba(196,92,26,0.05) 50%) right / 33% 100% no-repeat;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(196,92,26,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: var(--f-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.25rem;
+  }
+  .hero-name {
+    font-family: var(--f-display);
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    text-wrap: balance;
+  }
+  .hero-name em { font-style: normal; color: var(--rust); }
+  .hero-sub {
+    font-family: var(--f-display);
+    font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C8D8E8;
+    margin-bottom: 1.75rem;
+  }
+  .hero-tagline {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    font-style: italic;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 2.5rem;
+    text-wrap: balance;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; align-items: center; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--rust);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.18s, transform 0.15s;
+    box-shadow: 0 4px 18px rgba(196,92,26,0.35);
+  }
+  .btn-primary:hover { background: var(--rust-dk); transform: translateY(-1px); }
+  .btn-primary:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+  .hero-phone {
+    font-size: 1rem;
+    color: #D4E4F0;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .hero-phone:hover { color: var(--white); }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--rust);
+    padding: 0.75rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    justify-content: center;
+    align-items: center;
+  }
+  .trust-item {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.92);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .trust-item::before { content: '✓'; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+  /* SHARED */
+  .section-inner { max-width: 1020px; margin: 0 auto; padding: 0 2rem; }
+  .section-kicker {
+    font-family: var(--f-label);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+  .section-h2 {
+    font-family: var(--f-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--heading);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  /* SERVICES */
+  .services-section { padding: 5rem 0; background: var(--bg); }
+  .services-header { margin-bottom: 2.5rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .service-card { background: var(--card-bg); padding: 1.75rem 1.5rem; position: relative; }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--card-border);
+  }
+  .service-card h3 {
+    font-family: var(--f-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--heading);
+    margin-bottom: 0.5rem;
+  }
+  .service-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.55; }
+
+  /* ABOUT */
+  .about-stripe { background: var(--hero-bg); padding: 5rem 0; position: relative; overflow: hidden; }
+  .about-stripe::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--rust);
+  }
+  .about-inner { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+  .about-stripe .section-kicker { color: rgba(196,92,26,0.9); }
+  .about-stripe .section-h2 { color: var(--white); margin-bottom: 1.25rem; }
+  .about-body { font-size: 1.05rem; color: #C8D8E8; margin-bottom: 2.25rem; line-height: 1.7; }
+  .about-owner {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #B8C8D8;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+  /* CONTACT */
+  .contact-section { padding: 5rem 0; background: var(--surface); }
+  .contact-header { margin-bottom: 2rem; }
+  .contact-lead { font-size: 1rem; color: var(--muted); margin-bottom: 2rem; max-width: 480px; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 580px;
+  }
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--rust);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 0 4px 4px;
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+  .contact-card:hover { transform: translateY(-2px); }
+  .contact-card:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+  .contact-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .contact-value { font-size: 0.95rem; font-weight: 600; color: var(--heading); word-break: break-all; }
+
+  /* FOOTER */
+  footer {
+    background: #0D1520;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-name {
+    font-family: var(--f-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #B8C8D8;
+  }
+  .footer-links { display: flex; gap: 1.5rem; align-items: center; }
+  .footer-link {
+    font-size: 0.78rem;
+    color: #B8C8D8;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.18s;
+  }
+  .footer-link:hover { color: var(--white); }
+
+  @media (max-width: 560px) {
+    .hero { padding: 3.5rem 1.25rem 3.5rem; }
+    .services-section, .about-stripe, .contact-section { padding: 3.5rem 0; }
+    .section-inner { padding: 0 1.25rem; }
+    .about-inner { padding: 0 1.25rem; }
+    footer { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">A Quality Roofing</span>
+  <span class="nav-phone">(817) 594-9716</span>
+  <!-- Replace URL below with your Google Calendar appointment scheduling link -->
+  <a href="https://calendar.google.com/calendar/appointments" target="_blank" rel="noopener" class="nav-cta">Schedule Inspection</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Weatherford, TX &nbsp;&middot;&nbsp; Residential &amp; Commercial</p>
+    <h1 class="hero-name"><em>A&nbsp;Quality</em><br>Roofing</h1>
+    <p class="hero-sub">Weatherford's Trusted Contractor</p>
+    <p class="hero-tagline">The Roof You Need. The Team You Trust.</p>
+    <div class="hero-actions">
+      <!-- Replace URL below with your Google Calendar appointment scheduling link -->
+      <a href="https://calendar.google.com/calendar/appointments" target="_blank" rel="noopener" class="btn-primary">Schedule an Inspection</a>
+      <a href="tel:8175949716" class="hero-phone">(817) 594-9716</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span class="trust-item">Licensed &amp; Insured</span>
+  <span class="trust-item">20+ Years in Weatherford</span>
+  <span class="trust-item">High-Quality Materials</span>
+  <span class="trust-item">Fast, Clean Work</span>
+</div>
+
+<section class="services-section">
+  <div class="section-inner">
+    <div class="services-header">
+      <p class="section-kicker">What We Do</p>
+      <h2 class="section-h2">Services &amp; Specialties</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Roof Replacement</h3>
+        <p>Full residential and commercial roof replacements done right.</p>
+      </div>
+      <div class="service-card">
+        <h3>Storm Damage Repair</h3>
+        <p>Fast response when Texas weather hits hardest.</p>
+      </div>
+      <div class="service-card">
+        <h3>New Construction</h3>
+        <p>Built from the ground up, commercial and residential.</p>
+      </div>
+      <div class="service-card">
+        <h3>Commercial &amp; Residential</h3>
+        <p>We handle it all, from single homes to large commercial properties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-stripe">
+  <div class="about-inner">
+    <p class="section-kicker">Why A Quality Roofing</p>
+    <h2 class="section-h2">Built for Texas.<br>Done Right.</h2>
+    <p class="about-body">
+      Licensed, insured, and committed to materials built to handle Texas summers.
+      Fast, clean work done right the first time. When the hail comes and the wind
+      hits, you want a crew that shows up and gets it done. That's been our promise
+      to Weatherford for over 20 years.
+    </p>
+    <!-- Replace URL below with your Google Calendar appointment scheduling link -->
+    <a href="https://calendar.google.com/calendar/appointments" target="_blank" rel="noopener" class="btn-primary">Schedule an Inspection</a>
+    <p class="about-owner">Owner: R. Carlos Davila &nbsp;&middot;&nbsp; Weatherford, TX</p>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-header">
+      <p class="section-kicker">Get in Touch</p>
+      <h2 class="section-h2">Ready When You Are</h2>
+    </div>
+    <p class="contact-lead">Based in Weatherford, TX. Call, email, or find us on Facebook. We'll get back to you fast.</p>
+    <div class="contact-grid">
+      <a href="tel:8175949716" class="contact-card">
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">(817) 594-9716</span>
+      </a>
+      <a href="mailto:aqualityroofing7@gmail.com" class="contact-card">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">aqualityroofing7@gmail.com</span>
+      </a>
+      <a href="https://www.facebook.com/aqualityroofing7" target="_blank" rel="noopener" class="contact-card">
+        <span class="contact-label">Facebook</span>
+        <span class="contact-value">facebook.com/aqualityroofing7</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">A Quality Roofing &nbsp;&middot;&nbsp; Weatherford, TX &nbsp;&middot;&nbsp; &copy; 2026</span>
+  <div class="footer-links">
+    <a href="https://www.facebook.com/aqualityroofing7" class="footer-link" target="_blank" rel="noopener">Facebook</a>
+    <a href="tel:8175949716" class="footer-link">(817) 594-9716</a>
+  </div>
+</footer>
+
+</body>
+</html>
